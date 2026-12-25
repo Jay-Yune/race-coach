@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>8×8 코치 | 하이록스 도전 기록 추천</title>
+<meta name="description" content="신체 정보와 10K 기록으로 하이록스 디비전별 도전 기록을 추천하는 무료 웹앱">
+<meta property="og:title" content="8×8 코치">
+<meta property="og:description" content="나는 하이록스를 몇 분에 끝낼 수 있을까?">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div id="home">
+<button id="resume" class="btn alt" hidden></button>
+<h1>나는 하이록스를<br>몇 분에 끝낼 수 있을까?</h1>
+<p class="soft" style="margin-top:10px">지금의 몸과 러닝 기록으로 디비전별 도전 기록을 추천합니다.</p>
+<noscript><p class="err">이 앱은 자바스크립트를 켜야 사용할 수 있습니다.</p></noscript>
+<form id="input" novalidate>
+<fieldset class="field"><legend>성별</legend><div class="chips"><label><input type="radio" name="sex" value="m"><span>남자</span></label><label><input type="radio" name="sex" value="f"><span>여자</span></label></div><p class="bad" data-err="sex"></p></fieldset>
+<div class="three"><div class="field"><label for="i-age">나이</label><div class="unit"><input id="i-age" name="age" type="number" inputmode="decimal" min="16" max="90" step="1"><span>세</span></div><p class="bad" data-err="age"></p></div><div class="field"><label for="i-cm">키</label><div class="unit"><input id="i-cm" name="cm" type="number" inputmode="decimal" min="130" max="220" step="any"><span>cm</span></div><p class="bad" data-err="cm"></p></div><div class="field"><label for="i-kg">몸무게</label><div class="unit"><input id="i-kg" name="kg" type="number" inputmode="decimal" min="35" max="180" step="any"><span>kg</span></div><p class="bad" data-err="kg"></p></div></div>
+<fieldset class="field"><legend>10K 러닝 기록</legend><div class="clock"><div class="unit"><input name="r-m" type="number" inputmode="numeric" min="0" max="100" aria-label="10K 기록 분"><span>분</span></div><div class="unit"><input name="r-s" type="number" inputmode="numeric" min="0" max="59" aria-label="10K 기록 초"><span>초</span></div></div><p class="bad" data-err="t10"></p></fieldset>
+<div class="field"><label for="i-weeklyKm">주간 러닝 마일리지</label><div class="unit"><input id="i-weeklyKm" name="weeklyKm" type="number" inputmode="decimal" min="0" max="200" step="any"><span>km</span></div><p class="bad" data-err="weeklyKm"></p></div>
+<fieldset class="field"><legend>하이록스 완주 기록이 있나요?</legend><div class="chips"><label><input type="radio" name="has" value="n" checked><span>없어요</span></label><label><input type="radio" name="has" value="y"><span>있어요</span></label></div></fieldset>
+<div id="record" class="field" hidden><label for="i-div">출전한 디비전</label><select id="i-div" name="division"></select>
+<p class="lab" style="margin-top:18px">완주 기록</p><div class="clock"><div class="unit"><input name="h-h" type="number" inputmode="numeric" min="0" max="4" aria-label="하이록스 기록 시간"><span>시간</span></div><div class="unit"><input name="h-m" type="number" inputmode="numeric" min="0" max="59" aria-label="하이록스 기록 분"><span>분</span></div><div class="unit"><input name="h-s" type="number" inputmode="numeric" min="0" max="59" aria-label="하이록스 기록 초"><span>초</span></div></div><p class="bad" data-err="record"></p></div>
+<button class="btn wide">내 추천 기록 보기</button>
+</form>
+<div id="result" hidden></div>
+<footer class="small soft stack">
+<p>기록은 이 브라우저에만 저장되며 오래 쓰지 않으면 지워질 수 있습니다. 아이폰에서는 공유 버튼 → ‘홈 화면에 추가’로 설치한 뒤 쓰고, 가끔 백업하세요.</p>
+<div class="row"><button id="save" type="button" class="btn alt">백업 저장</button><label class="btn alt file">백업 불러오기<input id="restore" type="file" accept=".json,application/json"></label></div>
+<p id="backup-msg" role="status"></p>
+<p><button id="reset" type="button" class="btn link">모든 입력, 계획, 기록 지우기</button></p>
+<p>HYROX 공식 앱이 아닌 독립 서비스입니다. <a href="privacy.html">개인정보와 이용 안내</a></p>
+</footer>
+</div>
+<div id="plan" hidden></div>
+</main>
+<dialog id="logbox" aria-labelledby="log-title"></dialog>
+<script src="predict.js"></script>
+<script src="engine.js"></script>
+<script src="bridge.js"></script>
+<script src="analysis.js"></script>
+<script src="capture.js"></script>
+<script src="ocr.js"></script>
+<script src="home.js"></script>
+<script src="plan.js"></script>
+<script src="backup.js"></script>
+</body>
+</html>
